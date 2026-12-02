@@ -10,7 +10,7 @@ function json(body, status) {
 }
 
 function clean(value, max = MAX_FIELD) {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
+  return typeof value === "string" ? value.replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, max) : "";
 }
 
 export async function onRequest({ request, env }) {
@@ -23,6 +23,8 @@ export async function onRequest({ request, env }) {
     return json({ accepted: false, message: "JSON request required." }, 415);
   }
 
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > 8192) return json({ accepted: false, message: "Request is too large." }, 413);
   let input;
   try { input = await request.json(); } catch { return json({ accepted: false, message: "Invalid request." }, 400); }
   if (!input || !ALLOWED_TYPES.has(input.formType) || input.consent !== true) {
