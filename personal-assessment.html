@@ -197,7 +197,7 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font
   </div>
  
   <button class="btn-start" onclick="start()">Begin Assessment</button>
-  <div class="privacy">All responses are confidential. This assessment is provided by Baker Crisis Group to help you understand what you are facing. Results are diagnostic — not a guarantee of outcomes. Professional support is recommended in all crisis situations.</div>
+  <div class="privacy">Your answers are processed in this browser to display your result. They are not sent with a contact enquiry. This assessment is provided by Baker Crisis Group to help you understand what you are facing. Results are diagnostic — not a guarantee of outcomes. Professional support is recommended in all crisis situations.</div>
 </div>
  
 <div class="assess" id="assess">
@@ -371,7 +371,7 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font
  
   <div class="lead-form" id="lead-form">
     <div class="form-title">Request Personal Crisis Support</div>
-    <div class="form-subtitle">Based on your assessment, you may benefit from coordinated crisis support. Leave your details and we will contact you within 24 hours for a confidential conversation about what you need.</div>
+    <div class="form-subtitle">Based on your assessment, you may want to discuss professional crisis support. Leave your contact details if you would like us to respond. Your assessment answers are not included in this enquiry.</div>
     <form id="contact-form" onsubmit="submitForm(event)">
       <div class="form-group">
         <label class="form-label" for="name">Name</label>
@@ -388,14 +388,15 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font
         <input class="form-input" type="tel" id="phone" name="phone">
       </div>
       <button type="submit" class="form-submit" id="submit-btn">Request Support →</button>
-      <div class="form-privacy">All information is confidential and will only be used to contact you regarding Baker Crisis Group services. We do not share or sell your information.</div>
+      <label class="form-privacy consent-label"><input type="checkbox" name="consent" id="contact-consent" required> I agree that Kevin Baker Consulting may use these contact details to respond to this enquiry. Assessment answers are not sent.</label>
+      <div class="delivery-status" id="delivery-status" role="status" aria-live="polite"></div>
     </form>
   </div>
  
   <div class="success" id="success">
     <div class="success-icon">✓</div>
-    <div class="success-title">Request Received</div>
-    <div class="success-body">Thank you for reaching out. We will contact you within 24 hours for a confidential conversation about what you need.</div>
+    <div class="success-title">Enquiry Accepted</div>
+    <div class="success-body">Your enquiry was accepted for delivery. We will respond using the details you provided.</div>
   </div>
  
 </div>
@@ -511,52 +512,33 @@ function showResults(){
   document.getElementById('lead-form').classList.add('on');
 }
  
-function submitForm(e){
+async function submitForm(e){
   e.preventDefault();
+  const form=e.currentTarget;
   const name=document.getElementById('name').value.trim();
   const email=document.getElementById('email').value.trim();
   const phone=document.getElementById('phone').value.trim();
+  const consent=document.getElementById('contact-consent').checked;
+  const status=document.getElementById('delivery-status');
+  const btn=document.getElementById('submit-btn');
+  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let valid=true;
   if(!name){document.getElementById('name-err').classList.add('on');document.getElementById('name').classList.add('error');valid=false;}
   else{document.getElementById('name-err').classList.remove('on');document.getElementById('name').classList.remove('error');}
-  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if(!email||!emailRe.test(email)){document.getElementById('email-err').classList.add('on');document.getElementById('email').classList.add('error');valid=false;}
   else{document.getElementById('email-err').classList.remove('on');document.getElementById('email').classList.remove('error');}
-  if(!valid)return;
- 
-  const btn=document.getElementById('submit-btn');
-  btn.disabled=true;
-  btn.textContent='Sending...';
- 
-  // Build WPForms submission payload — form ID 5936
-  const formData=new FormData();
-  formData.append('wpforms[id]','5936');
-  formData.append('wpforms[author]','1');
-  formData.append('wpforms[fields][1]',name);
-  formData.append('wpforms[fields][2]',email);
-  if(phone) formData.append('wpforms[fields][3]',phone);
- 
-  fetch(window.location.origin+'/?wpforms_ajax_submit',{
-    method:'POST',
-    headers:{'X-Requested-With':'XMLHttpRequest'},
-    body:formData
-  })
-  .then(r=>r.json())
-  .then(data=>{
-    if(data.data&&data.data.confirmation){
-      document.getElementById('lead-form').classList.remove('on');
-      document.getElementById('success').classList.add('on');
-    } else {
-      btn.disabled=false;
-      btn.textContent='Request Support →';
-      alert('Something went wrong. Please email kbaker@kevinbakerinc.com directly.');
-    }
-  })
-  .catch(()=>{
-    // Fallback — show success and direct to email
+  if(!valid||!consent)return;
+  btn.disabled=true;btn.textContent='Sending…';status.textContent='Sending your enquiry…';
+  try{
+    const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({formType:'personal',name,email,phone,consent:true})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.accepted!==true) throw new Error(result.message||'The enquiry was not accepted.');
     document.getElementById('lead-form').classList.remove('on');
     document.getElementById('success').classList.add('on');
-  });
+  }catch(error){
+    status.textContent='We could not send your enquiry. Your assessment is unchanged. Please try again later or email kbaker@kevinbakerinc.com.';
+    btn.disabled=false;btn.textContent='Try again →';
+  }
 }
 </script>
 </body>
