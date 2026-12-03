@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crisis Readiness Assessment — Baker Crisis Group</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Crisis Readiness Assessment — Kevin Baker Consulting</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&family=Overpass:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -172,6 +173,24 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
   .drow{grid-template-columns:120px 1fr 55px}.dcls{display:none}
   .lead-form,.cta{padding:24px}
 }
+
+/* KBC development-preview visual identity */
+:root{
+  --bg:#f3f1e8;--surface:#fbfaf6;--border:#d9e0e2;--border-light:#c6d0cc;
+  --text:#203b42;--text-muted:#526358;--text-dim:#6d7b74;
+  --gold:#d69d43;--gold-dim:rgba(214,157,67,.13);
+  --red:#a95045;--red-dim:rgba(169,80,69,.10);
+  --amber:#a56f28;--amber-dim:rgba(165,111,40,.10);
+  --green:#467c67;--green-dim:rgba(70,124,103,.12);
+}
+body::before{display:none}
+.mast{background:rgba(251,250,246,.97);backdrop-filter:blur(12px)}
+.bname,.h-title,.qtitle,.rtitle,.sverd,.gq,.ctitle,.form-title,.success-title{color:#203b42}
+.h-body,.qctx,.otxt,.rsub,.sdesc,.bbody,.ftxt,.gb,.cbody,.form-subtitle,.success-body{color:#526358}
+.qtxt strong,.ftxt strong,.bbody strong{color:#203b42}
+.btn-s,.btn-n,.form-submit{color:#203b42}
+.opt{background:#fff}.opt.on{background:#fffaf0}.opt.on .ok{color:#203b42}
+.dcls{color:#467c67;border-color:#467c67}
 </style>
 </head>
 <body>
@@ -179,10 +198,10 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 <header class="mast">
   <div class="brand">
     <div class="bmark">KB</div>
-    <div><div class="bname">Baker Crisis Group</div><div class="bsub">Crisis Operator Firm</div></div>
+    <div><div class="bname">Kevin Baker Consulting</div><div class="bsub">Crisis Readiness</div></div>
   </div>
   <div class="mast-r">
-    <div class="dcls">Confidential</div>
+    <div class="dcls">Development Preview</div>
     <div class="sctr" id="sctr">Assessment Not Started</div>
   </div>
 </header>
@@ -205,7 +224,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
     <div class="dpill">Government & Institutional</div><div class="dpill">Strategic & Governance</div>
   </div>
   <button class="btn-s" onclick="start()">Begin Ten-Domain Assessment →</button>
-  <div class="disc">Your answers are processed in this browser to display your result. They are not sent with a contact enquiry. This assessment is provided by Baker Crisis Group for diagnostic purposes only. Results indicate relative exposure — not a guarantee of outcomes. By referral and private engagement. © Baker Crisis Group 2026.</div>
+  <div class="disc">Your answers are processed in this browser to display your result. They are not sent with a contact enquiry. This assessment is provided by Kevin Baker Consulting for diagnostic purposes only. Results indicate relative exposure — not a guarantee of outcomes. By referral and private engagement. © Kevin Baker Consulting 2026.</div>
 </div>
 
 <div class="asmnt" id="asmnt">
@@ -404,20 +423,20 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
   <div class="finds" id="finds"></div>
 
   <div class="gbox">
-    <div class="geye">Baker Crisis Group — The Coordination Gap</div>
+    <div class="geye">Kevin Baker Consulting — The Coordination Gap</div>
     <div class="gq">"In a crisis — the specialists see their piece. Nobody sees all of it. That gap is where organisations lose everything they did not have to lose."</div>
-    <div class="gb">Every major documented crisis occurred in organisations with capable specialists across every domain. The gap was not expertise. It was coordination. Nobody held the complete picture simultaneously. Nobody ran the war room. Baker Crisis Group was built to close that gap — before a crisis occurs, and in the first 48 hours when every decision matters and every mistake is permanent.</div>
+    <div class="gb">Every major documented crisis occurred in organisations with capable specialists across every domain. The gap was not expertise. It was coordination. Nobody held the complete picture simultaneously. Nobody ran the war room. Kevin Baker Consulting was built to close that gap — before a crisis occurs, and in the first 48 hours when every decision matters and every mistake is permanent.</div>
   </div>
 
   <div class="cta">
     <div class="ctitle">The conversation worth having<br>before a crisis forces it.</div>
-    <div class="cbody">Baker Crisis Group offers a full Crisis Readiness Assessment for organisations that want to understand their complete multi-domain exposure and build a coordinated response framework before something serious occurs. It is not a cyber assessment. It is not a legal risk review. It is a complete analysis of what a single catastrophic event would activate simultaneously across your organisation — and what needs to be in place to manage it.</div>
+    <div class="cbody">Kevin Baker Consulting offers a full Crisis Readiness Assessment for organisations that want to understand their complete multi-domain exposure and build a coordinated response framework before something serious occurs. It is not a cyber assessment. It is not a legal risk review. It is a complete analysis of what a single catastrophic event would activate simultaneously across your organisation — and what needs to be in place to manage it.</div>
     <div class="ccons">
       <div><div class="cclbl">Email</div><div class="ccval">kbaker@kevinbakerinc.com</div></div>
       <div><div class="cclbl">WhatsApp</div><div class="ccval">Direct message — immediate response</div></div>
       <div><div class="cclbl">Engagement</div><div class="ccval">By referral and private engagement</div></div>
     </div>
-    <div class="cfoot">My experience in crisis operations is how you will sleep at night. — Kevin Baker, Crisis Operator. Baker Crisis Group. We don't advise on crises. We resolve them.</div>
+    <div class="cfoot">My experience in crisis operations is how you will sleep at night. — Kevin Baker, Crisis Operator. Kevin Baker Consulting. We don't advise on crises. We resolve them.</div>
   </div>
 
   <div class="lead-form" id="leadForm">
@@ -506,7 +525,7 @@ function showResults(){
   let v,d,c,sub;
   if(avg<=25){
     v='Strong Readiness';c='var(--green)';
-    d='Your organisation demonstrates above-average crisis preparedness across all ten domains. Documented protocols and defined command authority are your primary strengths. A full Baker Crisis Group Crisis Readiness Assessment will identify remaining gaps and build a complete prevention framework.';
+    d='Your organisation demonstrates above-average crisis preparedness across all ten domains. Documented protocols and defined command authority are your primary strengths. A full Kevin Baker Consulting Crisis Readiness Assessment will identify remaining gaps and build a complete prevention framework.';
     sub='Your organisation shows stronger crisis readiness than most. The map below identifies your specific strengths and the areas that warrant further attention before a crisis tests them.';
   }else if(avg<=50){
     v='Moderate Exposure';c='var(--amber)';
@@ -533,7 +552,7 @@ function showResults(){
   }else if(crit>=3){
     bt='<strong>Medibank had a cyber team, legal counsel, a board, and a CEO who made a courageous decision under pressure.</strong> The $2 billion cost was not produced by the breach itself. It was produced by the uncoordinated response across legal, regulatory, customer, and communications domains — each operating independently without a single point of command authority.';
   }else{
-    bt='Organisations with strong crisis readiness still carry exposure. The question is not whether a crisis can occur — it is whether the response, when it comes, is coordinated across all ten domains from the first hour. Baker Crisis Group exists to ensure that it is.';
+    bt='Organisations with strong crisis readiness still carry exposure. The question is not whether a crisis can occur — it is whether the response, when it comes, is coordinated across all ten domains from the first hour. Kevin Baker Consulting exists to ensure that it is.';
   }
   document.getElementById('btext').innerHTML=bt;
 
@@ -570,7 +589,7 @@ function showResults(){
   chk('q10',70,'fc','<strong>The war room position is unfilled.</strong> No single person is accountable for coordinating all ten domains simultaneously. This is the gap that defines crisis outcomes. It is the most expensive gap in business.');
 
   if(found.length===0){
-    found.push({l:'fp',txt:'<strong>Above-average readiness demonstrated across all ten domains.</strong> Your organisation shows stronger crisis preparedness than the majority assessed. A full Baker Crisis Group Crisis Readiness Assessment will build on this foundation and close the remaining gaps.'});
+    found.push({l:'fp',txt:'<strong>Above-average readiness demonstrated across all ten domains.</strong> Your organisation shows stronger crisis preparedness than the majority assessed. A full Kevin Baker Consulting Crisis Readiness Assessment will build on this foundation and close the remaining gaps.'});
   }
   found.forEach((f,i)=>{
     const mk=f.l==='fc'?'◆':f.l==='fp'?'✓':'▲';
