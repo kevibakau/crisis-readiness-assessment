@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Crisis Readiness Assessment — Kevin Baker Consulting</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&family=Overpass:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -15,9 +15,9 @@
   --red:#c04040;--red-dim:rgba(192,64,64,0.12);
   --amber:#c07830;--amber-dim:rgba(192,120,48,0.12);
   --green:#3a8060;--green-dim:rgba(58,128,96,0.12);
-  --mono:'Share Tech Mono',monospace;
-  --serif:'Cormorant Garamond',serif;
-  --sans:'Overpass',sans-serif;
+  --mono:var(--sans);
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;font-weight:300;min-height:100vh}
@@ -191,6 +191,34 @@ body::before{display:none}
 .btn-s,.btn-n,.form-submit{color:#203b42}
 .opt{background:#fff}.opt.on{background:#fffaf0}.opt.on .ok{color:#203b42}
 .dcls{color:#467c67;border-color:#467c67}
+
+/* Readable typography on the ivory preview palette */
+:root{--gold-text:#78501b;--text-muted:#384f48;--text-dim:#526358;--amber:#78501b;--red:#8b3f35;--green:#336450}
+body{font-size:1rem;font-weight:400}
+.bname{font-size:1rem;font-weight:700;letter-spacing:0}
+.h-title,.qtitle,.rtitle,.sverd,.ctitle,.form-title,.success-title{font-weight:700}
+.h-title em{font-style:normal}
+.h-body,.qtxt{font-size:1.0625rem;font-weight:400;line-height:1.65}
+.qctx,.otxt,.rsub,.sdesc,.bbody,.ftxt,.gb,.cbody,.form-subtitle,.form-input,.success-body{font-size:1rem;font-weight:400}
+.bsub,.dcls,.sctr,.h-eye,.sl,.dpill,.disc,.qdom,.qbadge,.ok,.olbl,.alrt,.reye,.sunit,.slbl,.dnm,.dnum,.drat,.beye,.geye,.cclbl,.ccval,.form-label,.form-error,.form-privacy{
+  font-family:var(--sans);font-size:.875rem;letter-spacing:0;text-transform:none;
+}
+.bsub,.dcls,.h-eye,.qdom,.qbadge,.olbl,.reye,.slbl,.beye,.geye,.form-label{font-weight:600}
+.bmark,.bsub,.h-eye,.h-title em,.sn,.qdom,.qbadge,.beye,.geye,.ccval{color:var(--gold-text)}
+.sn,.snum{font-variant-numeric:lining-nums tabular-nums}
+.btn-s,.btn-n,.btn-b,.form-submit{font:600 1rem var(--sans);letter-spacing:0;text-transform:none}
+.btn-s,.btn-n,.form-submit{background:var(--text);color:var(--surface)}
+.opt .ok{width:1.6rem;height:1.6rem}
+.drow{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(4rem,auto);gap:.75rem}
+.dprev{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(max-width:600px){
+  .mast,.mast-r{gap:.75rem}
+  .brand{gap:.5rem}
+  .sctr{text-align:right}
+  .h-title{font-size:clamp(1.75rem,7vw,2rem)}
+  .drow{gap:.5rem}
+}
 </style>
 </head>
 <body>

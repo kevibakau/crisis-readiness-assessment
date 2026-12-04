@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Personal Crisis Assessment — Kevin Baker Consulting</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -15,7 +15,7 @@
   --warm-red:#d47a6f;--warm-green:#81a684;
   --text-dark:#1a1a1a;--text-body:#3d3d3d;--text-light:#6a6a6a;
   --border:#d4cfc5;--border-light:#e8e4dc;
-  --serif:'Libre Baskerville',serif;--sans:'Inter',sans-serif;
+  --serif:'Libre Baskerville',serif;--sans:'Inter',system-ui,sans-serif;
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font-size:15px;line-height:1.7;font-weight:300;min-height:100vh}
@@ -177,6 +177,27 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font
 .mast{background:rgba(251,250,246,.97);backdrop-filter:blur(12px)}
 .btn-start,.btn-next,.form-submit{background:#203b42}.btn-start:hover,.btn-next:hover{background:#467c67}
 .opt{background:#fff}.opt.on{background:#fffaf0}
+
+/* Readable typography on the ivory preview palette */
+:root{--gold-text:#78501b;--text-body:#384f48;--text-light:#526358;--mid-navy:#336450;--warm-red:#8b3f35;--warm-green:#336450}
+body{font-size:1rem;font-weight:400}
+.hero-title em{color:var(--text-dark);font-style:normal}
+.hero-body,.qtxt{font-size:1.0625rem;font-weight:400;line-height:1.65}
+.note-body,.qctx,.otxt,.note-box,.res-sub,.score-desc,.ftxt,.sup-body,.sup-item,.cta-body,.form-subtitle,.form-input,.success-body{font-size:1rem;font-weight:400}
+.bsub,.step,.hero-pre,.dom,.privacy,.qdom,.qnum,.oind,.olbl,.res-pre,.score-lbl,.sec-head,.dname,.drating,.cc-label,.form-label,.form-error,.form-privacy{
+  font-size:.875rem;letter-spacing:0;text-transform:none;
+}
+.bmark,.hero-pre,.qdom,.qnum,.res-pre,.rat-mod{color:var(--gold-text)}
+.opt.on .oind{color:var(--text-dark)}
+.btn-start,.btn-next,.btn-back,.form-submit{font:600 1rem var(--sans)}
+.drow{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(4rem,auto);gap:.75rem}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--text-dark);outline-offset:3px}
+@media(max-width:600px){
+  .mast,.brand{gap:.75rem}
+  .step{text-align:right}
+  .hero-title{font-size:clamp(1.75rem,7vw,2rem)}
+  .drow{gap:.5rem}
+}
 </style>
 </head>
 <body>
