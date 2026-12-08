@@ -370,36 +370,12 @@ body{font-family:var(--sans);background:var(--cream);color:var(--text-body);font
   </div>
  
   <div class="lead-form" id="lead-form">
-    <div class="form-title">Request Personal Crisis Support</div>
-    <div class="form-subtitle">Based on your assessment, you may benefit from coordinated crisis support. Leave your details and we will contact you within 24 hours for a confidential conversation about what you need.</div>
-    <form id="contact-form" onsubmit="submitForm(event)">
-      <div class="form-group">
-        <label class="form-label" for="name">Name</label>
-        <input class="form-input" type="text" id="name" name="name" required>
-        <div class="form-error" id="name-err">Please enter your name</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">Email</label>
-        <input class="form-input" type="email" id="email" name="email" required>
-        <div class="form-error" id="email-err">Please enter a valid email</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="phone">Phone (Optional)</label>
-        <input class="form-input" type="tel" id="phone" name="phone">
-      </div>
-      <button type="submit" class="form-submit" id="submit-btn">Request Support →</button>
-      <div class="form-privacy">All information is confidential and will only be used to contact you regarding Baker Crisis Group services. We do not share or sell your information.</div>
-    </form>
+    <div class="form-title">Contact Kevin about personal crisis support</div>
+    <div class="form-subtitle">Continue to the Kevin Baker Consulting contact form. Your assessment answers and results are not transferred.</div>
+    <a class="form-submit" style="display:block;text-align:center;text-decoration:none" href="https://kevinbakerconsulting.com.au/contact/?context=private-client-crisis-assessment&amp;source=personal-assessment&amp;subject=Personal%20crisis%20support">Continue to contact form →</a>
   </div>
- 
-  <div class="success" id="success">
-    <div class="success-icon">✓</div>
-    <div class="success-title">Request Received</div>
-    <div class="success-body">Thank you for reaching out. We will contact you within 24 hours for a confidential conversation about what you need.</div>
-  </div>
- 
 </div>
- 
+
 <script>
 const ans={};
 const DOMS=[
@@ -511,53 +487,6 @@ function showResults(){
   document.getElementById('lead-form').classList.add('on');
 }
  
-function submitForm(e){
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  let valid=true;
-  if(!name){document.getElementById('name-err').classList.add('on');document.getElementById('name').classList.add('error');valid=false;}
-  else{document.getElementById('name-err').classList.remove('on');document.getElementById('name').classList.remove('error');}
-  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!email||!emailRe.test(email)){document.getElementById('email-err').classList.add('on');document.getElementById('email').classList.add('error');valid=false;}
-  else{document.getElementById('email-err').classList.remove('on');document.getElementById('email').classList.remove('error');}
-  if(!valid)return;
- 
-  const btn=document.getElementById('submit-btn');
-  btn.disabled=true;
-  btn.textContent='Sending...';
- 
-  // Build WPForms submission payload — form ID 5936
-  const formData=new FormData();
-  formData.append('wpforms[id]','5936');
-  formData.append('wpforms[author]','1');
-  formData.append('wpforms[fields][1]',name);
-  formData.append('wpforms[fields][2]',email);
-  if(phone) formData.append('wpforms[fields][3]',phone);
- 
-  fetch(window.location.origin+'/?wpforms_ajax_submit',{
-    method:'POST',
-    headers:{'X-Requested-With':'XMLHttpRequest'},
-    body:formData
-  })
-  .then(r=>r.json())
-  .then(data=>{
-    if(data.data&&data.data.confirmation){
-      document.getElementById('lead-form').classList.remove('on');
-      document.getElementById('success').classList.add('on');
-    } else {
-      btn.disabled=false;
-      btn.textContent='Request Support →';
-      alert('Something went wrong. Please email kbaker@kevinbakerinc.com directly.');
-    }
-  })
-  .catch(()=>{
-    // Fallback — show success and direct to email
-    document.getElementById('lead-form').classList.remove('on');
-    document.getElementById('success').classList.add('on');
-  });
-}
 </script>
 </body>
 </html>
