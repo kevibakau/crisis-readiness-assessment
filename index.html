@@ -422,34 +422,10 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
   </div>
 
   <div class="lead-form" id="leadForm">
-    <div class="form-title">Request Full Crisis Readiness Assessment</div>
-    <div class="form-subtitle">Based on your results, a full ten-domain assessment with Baker Crisis Group will identify your complete multi-domain exposure and build a coordinated response framework. Leave your details and we will contact you within 24 hours.</div>
-    <form id="contactForm" onsubmit="submitForm(event)">
-      <div class="form-group">
-        <label class="form-label" for="name">Full Name</label>
-        <input class="form-input" type="text" id="name" name="name" required>
-        <div class="form-error" id="nameError">Please enter your name</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">Email Address</label>
-        <input class="form-input" type="email" id="email" name="email" required>
-        <div class="form-error" id="emailError">Please enter a valid email address</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="org">Organisation (Optional)</label>
-        <input class="form-input" type="text" id="org" name="org">
-      </div>
-      <button type="submit" class="form-submit" id="submitBtn">Request Full Assessment →</button>
-      <div class="form-privacy">All information is confidential and will only be used to contact you regarding Baker Crisis Group services. We do not share or sell your information.</div>
-    </form>
+    <div class="form-title">Contact Kevin about enterprise crisis readiness</div>
+    <div class="form-subtitle">Continue to the Kevin Baker Consulting contact form. Your assessment answers and results are not transferred.</div>
+    <a class="form-submit" style="display:block;text-align:center;text-decoration:none" href="https://kevinbakerconsulting.com.au/contact/?context=enterprise-crisis-readiness&amp;source=enterprise-assessment&amp;subject=Enterprise%20crisis%20readiness">Continue to contact form →</a>
   </div>
-
-  <div class="success-msg" id="successMsg">
-    <div class="success-icon">✓</div>
-    <div class="success-title">Request Received</div>
-    <div class="success-body">Thank you. We will contact you within 24 hours to discuss your Crisis Readiness Assessment. Check your email for confirmation.</div>
-  </div>
-
 </div>
 
 <script>
@@ -580,43 +556,6 @@ function showResults(){
   document.getElementById('leadForm').classList.add('on');
 }
 
-function submitForm(e){
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const org=document.getElementById('org').value.trim();
-
-  let valid=true;
-  if(!name){
-    document.getElementById('nameError').classList.add('on');
-    document.getElementById('name').classList.add('error');
-    valid=false;
-  }else{
-    document.getElementById('nameError').classList.remove('on');
-    document.getElementById('name').classList.remove('error');
-  }
-
-  const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!email||!emailRegex.test(email)){
-    document.getElementById('emailError').classList.add('on');
-    document.getElementById('email').classList.add('error');
-    valid=false;
-  }else{
-    document.getElementById('emailError').classList.remove('on');
-    document.getElementById('email').classList.remove('error');
-  }
-
-  if(!valid)return;
-
-  document.getElementById('submitBtn').disabled=true;
-  document.getElementById('submitBtn').textContent='Sending...';
-
-  // In production, replace this with actual form submission to your backend
-  setTimeout(()=>{
-    document.getElementById('leadForm').classList.remove('on');
-    document.getElementById('successMsg').classList.add('on');
-  },1000);
-}
 </script>
 </body>
 </html>
