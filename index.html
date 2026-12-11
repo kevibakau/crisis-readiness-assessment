@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crisis Readiness Assessment — Baker Crisis Group</title>
+<title>Crisis Readiness Assessment — Kevin Baker Consulting</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Share+Tech+Mono&family=Overpass:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -173,17 +172,54 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
   .drow{grid-template-columns:120px 1fr 55px}.dcls{display:none}
   .lead-form,.cta{padding:24px}
 }
+
+/* KBC public-facing enterprise diagnostic — presentation only. */
+:root{
+ --bg:#F3F1E8;--surface:#FFFEFA;--border:#D7D8D0;--border-light:#AEBEB4;
+ --text:#203B42;--text-muted:#435C61;--text-dim:#586D70;
+ --gold:#A36B18;--gold-dim:rgba(214,157,67,.13);
+ --red:#A33437;--red-dim:rgba(163,52,55,.08);
+ --amber:#996118;--amber-dim:rgba(214,157,67,.13);
+ --green:#35664F;--green-dim:rgba(70,124,103,.12);--violet:#7776A8;
+ --mono:'Overpass',sans-serif;--serif:'Cormorant Garamond',serif;--sans:'Overpass',sans-serif;
+}
+body{font-size:15px;font-weight:400}body::before{display:none}
+.mast{background:#FFFEFA;box-shadow:0 1px 8px rgba(32,59,66,.06)}
+.bmark{width:54px;height:42px;border:0;border-left:3px solid #D69D43;font:600 14px var(--sans);letter-spacing:.06em}
+.bname{font-size:18px;color:var(--text)}.bsub{font-size:10px;letter-spacing:.08em;color:var(--green)}
+.return-link{font-size:12px;color:var(--green);font-weight:600;text-decoration:none}
+.return-link:hover,.return-link:focus-visible{text-decoration:underline}
+.h-title,.rtitle,.qtitle,.ctitle,.form-title{color:var(--text)}
+.h-title{font-size:clamp(36px,5vw,54px)}.h-title em{color:var(--green)}
+.h-body,.qctx,.otxt,.sdesc,.bbody,.ftxt,.cbody,.form-subtitle{color:var(--text-muted)}
+.qtxt strong,.ftxt strong,.bbody strong{color:var(--text)}
+.stats{border-radius:4px;overflow:hidden}.stat,.dpill,.opt,.find,.gbox,.bench,.sblk,.cta,.lead-form{border-radius:4px}
+.sn{color:var(--green)}
+.btn-s,.btn-n,.form-submit{background:#203B42;color:white;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;border-radius:3px}
+.btn-s:hover,.btn-n:hover,.form-submit:hover{background:#35664F;opacity:1}
+.btn-s:focus-visible,.btn-n:focus-visible,.btn-b:focus-visible,.opt:focus-visible,.form-submit:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.form-submit{display:block;text-align:center;text-decoration:none;padding:15px 22px}
+.btn-n:disabled{background:var(--border);color:var(--text-dim)}
+.opt.on{background:var(--green-dim);border-color:var(--green)}.opt.on .ok{background:var(--green);border-color:var(--green);color:white}
+.snum,.sverd{color:var(--text)}
+.ccons a{color:var(--green);text-decoration:underline;overflow-wrap:anywhere}.cfoot{color:var(--text-muted)}
+.lead-form{display:none;border:1px solid var(--border);border-top:3px solid #D69D43}.lead-form.on{display:block}
+.form-privacy{font-family:var(--sans);font-size:11px;color:var(--text-muted);letter-spacing:normal}
+.gbox{border-top-color:var(--green)}.geye{color:var(--green)}
+@media(max-width:600px){.mast{padding:0 14px}.bname{font-size:15px}.bsub{font-size:8px}.sctr{font-size:10px;letter-spacing:normal}.mast-r{gap:8px}.return-link{font-size:11px}
+.hero,.asmnt,.res{padding:28px 18px}.drow{grid-template-columns:minmax(108px,1.3fr) minmax(48px,1fr) 60px;gap:8px}.dnm{font-size:9px;letter-spacing:normal;overflow-wrap:anywhere}
+.slbl{font-size:10px;letter-spacing:.08em}.nav{gap:12px}.btn-n,.btn-b{padding:12px 16px}}
 </style>
 </head>
 <body>
 
 <header class="mast">
   <div class="brand">
-    <div class="bmark">KB</div>
-    <div><div class="bname">Baker Crisis Group</div><div class="bsub">Crisis Operator Firm</div></div>
+    <div class="bmark"><span aria-hidden="true">KBC</span></div>
+    <div><div class="bname">Kevin Baker Consulting</div><div class="bsub">Executive Advisory & Crisis Readiness</div></div>
   </div>
   <div class="mast-r">
-    <div class="dcls">Confidential</div>
+    <a class="return-link" href="https://kevinbakerconsulting.com.au/">KBC Home</a>
     <div class="sctr" id="sctr">Assessment Not Started</div>
   </div>
 </header>
@@ -206,7 +242,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
     <div class="dpill">Government & Institutional</div><div class="dpill">Strategic & Governance</div>
   </div>
   <button class="btn-s" onclick="start()">Begin Ten-Domain Assessment →</button>
-  <div class="disc">All responses are confidential. This assessment is provided by Baker Crisis Group for diagnostic purposes only. Results indicate relative exposure — not a guarantee of outcomes. By referral and private engagement. © Baker Crisis Group 2026.</div>
+  <div class="disc">This free tool produces indicative findings in your browser. Your assessment answers are not submitted. It is not a forecast or a substitute for professional advice. © Kevin Baker Consulting 2026.</div>
 </div>
 
 <div class="asmnt" id="asmnt">
@@ -405,51 +441,28 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
   <div class="finds" id="finds"></div>
 
   <div class="gbox">
-    <div class="geye">Baker Crisis Group — The Coordination Gap</div>
+    <div class="geye">Kevin Baker Consulting — The Coordination Gap</div>
     <div class="gq">"In a crisis — the specialists see their piece. Nobody sees all of it. That gap is where organisations lose everything they did not have to lose."</div>
-    <div class="gb">Every major documented crisis occurred in organisations with capable specialists across every domain. The gap was not expertise. It was coordination. Nobody held the complete picture simultaneously. Nobody ran the war room. Baker Crisis Group was built to close that gap — before a crisis occurs, and in the first 48 hours when every decision matters and every mistake is permanent.</div>
+    <div class="gb">Every major documented crisis occurred in organisations with capable specialists across every domain. The gap was not expertise. It was coordination. Nobody held the complete picture simultaneously. Nobody ran the war room. Kevin Baker Consulting was built to close that gap — before a crisis occurs, and in the first 48 hours when every decision matters and every mistake is permanent.</div>
   </div>
 
   <div class="cta">
     <div class="ctitle">The conversation worth having<br>before a crisis forces it.</div>
-    <div class="cbody">Baker Crisis Group offers a full Crisis Readiness Assessment for organisations that want to understand their complete multi-domain exposure and build a coordinated response framework before something serious occurs. It is not a cyber assessment. It is not a legal risk review. It is a complete analysis of what a single catastrophic event would activate simultaneously across your organisation — and what needs to be in place to manage it.</div>
+    <div class="cbody">Kevin Baker Consulting offers a full Crisis Readiness Assessment for organisations that want to understand their complete multi-domain exposure and build a coordinated response framework before something serious occurs. It is not a cyber assessment. It is not a legal risk review. It is a complete analysis of what a single catastrophic event would activate simultaneously across your organisation — and what needs to be in place to manage it.</div>
     <div class="ccons">
-      <div><div class="cclbl">Email</div><div class="ccval">kbaker@kevinbakerinc.com</div></div>
-      <div><div class="cclbl">WhatsApp</div><div class="ccval">Direct message — immediate response</div></div>
-      <div><div class="cclbl">Engagement</div><div class="ccval">By referral and private engagement</div></div>
+      <div><div class="cclbl">Email</div><div class="ccval"><a href="mailto:kbaker@kevinbakerinc.com">kbaker@kevinbakerinc.com</a></div></div>
+      <div><div class="cclbl">Enquiries</div><div class="ccval"><a href="https://kevinbakerconsulting.com.au/contact/">Contact KBC</a></div></div>
+      <div><div class="cclbl">Service</div><div class="ccval">Executive Advisory & Crisis Readiness</div></div>
     </div>
-    <div class="cfoot">My experience in crisis operations is how you will sleep at night. — Kevin Baker, Crisis Operator. Baker Crisis Group. We don't advise on crises. We resolve them.</div>
+    <div class="cfoot">Perform today. Build for tomorrow. — Kevin L. Baker, Kevin Baker Consulting.</div>
   </div>
 
   <div class="lead-form" id="leadForm">
-    <div class="form-title">Request Full Crisis Readiness Assessment</div>
-    <div class="form-subtitle">Based on your results, a full ten-domain assessment with Baker Crisis Group will identify your complete multi-domain exposure and build a coordinated response framework. Leave your details and we will contact you within 24 hours.</div>
-    <form id="contactForm" onsubmit="submitForm(event)">
-      <div class="form-group">
-        <label class="form-label" for="name">Full Name</label>
-        <input class="form-input" type="text" id="name" name="name" required>
-        <div class="form-error" id="nameError">Please enter your name</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">Email Address</label>
-        <input class="form-input" type="email" id="email" name="email" required>
-        <div class="form-error" id="emailError">Please enter a valid email address</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="org">Organisation (Optional)</label>
-        <input class="form-input" type="text" id="org" name="org">
-      </div>
-      <button type="submit" class="form-submit" id="submitBtn">Request Full Assessment →</button>
-      <div class="form-privacy">All information is confidential and will only be used to contact you regarding Baker Crisis Group services. We do not share or sell your information.</div>
-    </form>
+    <h3 class="form-title">Discuss your enterprise's crisis readiness</h3>
+    <p class="form-subtitle">This free diagnostic is a starting point. For an executive discussion of your organisation's exposure, decision-making and response capability, contact Kevin Baker Consulting.</p>
+    <a class="form-submit" href="https://kevinbakerconsulting.com.au/contact/?subject=Crisis%20readiness%20discussion">Request an executive discussion →</a>
+    <p class="form-privacy">Your assessment answers are not submitted through this link. You choose what to share in your enquiry.</p>
   </div>
-
-  <div class="success-msg" id="successMsg">
-    <div class="success-icon">✓</div>
-    <div class="success-title">Request Received</div>
-    <div class="success-body">Thank you. We will contact you within 24 hours to discuss your Crisis Readiness Assessment. Check your email for confirmation.</div>
-  </div>
-
 </div>
 
 <script>
@@ -506,7 +519,7 @@ function showResults(){
   let v,d,c,sub;
   if(avg<=25){
     v='Strong Readiness';c='var(--green)';
-    d='Your organisation demonstrates above-average crisis preparedness across all ten domains. Documented protocols and defined command authority are your primary strengths. A full Baker Crisis Group Crisis Readiness Assessment will identify remaining gaps and build a complete prevention framework.';
+    d='Your organisation demonstrates above-average crisis preparedness across all ten domains. Documented protocols and defined command authority are your primary strengths. A full Kevin Baker Consulting Crisis Readiness Assessment will identify remaining gaps and build a complete prevention framework.';
     sub='Your organisation shows stronger crisis readiness than most. The map below identifies your specific strengths and the areas that warrant further attention before a crisis tests them.';
   }else if(avg<=50){
     v='Moderate Exposure';c='var(--amber)';
@@ -533,7 +546,7 @@ function showResults(){
   }else if(crit>=3){
     bt='<strong>Medibank had a cyber team, legal counsel, a board, and a CEO who made a courageous decision under pressure.</strong> The $2 billion cost was not produced by the breach itself. It was produced by the uncoordinated response across legal, regulatory, customer, and communications domains — each operating independently without a single point of command authority.';
   }else{
-    bt='Organisations with strong crisis readiness still carry exposure. The question is not whether a crisis can occur — it is whether the response, when it comes, is coordinated across all ten domains from the first hour. Baker Crisis Group exists to ensure that it is.';
+    bt='Organisations with strong crisis readiness still carry exposure. The question is not whether a crisis can occur — it is whether the response, when it comes, is coordinated across all ten domains from the first hour. Kevin Baker Consulting exists to ensure that it is.';
   }
   document.getElementById('btext').innerHTML=bt;
 
@@ -570,7 +583,7 @@ function showResults(){
   chk('q10',70,'fc','<strong>The war room position is unfilled.</strong> No single person is accountable for coordinating all ten domains simultaneously. This is the gap that defines crisis outcomes. It is the most expensive gap in business.');
 
   if(found.length===0){
-    found.push({l:'fp',txt:'<strong>Above-average readiness demonstrated across all ten domains.</strong> Your organisation shows stronger crisis preparedness than the majority assessed. A full Baker Crisis Group Crisis Readiness Assessment will build on this foundation and close the remaining gaps.'});
+    found.push({l:'fp',txt:'<strong>Above-average readiness demonstrated across all ten domains.</strong> Your organisation shows stronger crisis preparedness than the majority assessed. A full Kevin Baker Consulting Crisis Readiness Assessment will build on this foundation and close the remaining gaps.'});
   }
   found.forEach((f,i)=>{
     const mk=f.l==='fc'?'◆':f.l==='fp'?'✓':'▲';
@@ -580,44 +593,6 @@ function showResults(){
   document.getElementById('leadForm').classList.add('on');
 }
 
-function submitForm(e){
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const org=document.getElementById('org').value.trim();
-
-  let valid=true;
-  if(!name){
-    document.getElementById('nameError').classList.add('on');
-    document.getElementById('name').classList.add('error');
-    valid=false;
-  }else{
-    document.getElementById('nameError').classList.remove('on');
-    document.getElementById('name').classList.remove('error');
-  }
-
-  const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!email||!emailRegex.test(email)){
-    document.getElementById('emailError').classList.add('on');
-    document.getElementById('email').classList.add('error');
-    valid=false;
-  }else{
-    document.getElementById('emailError').classList.remove('on');
-    document.getElementById('email').classList.remove('error');
-  }
-
-  if(!valid)return;
-
-  document.getElementById('submitBtn').disabled=true;
-  document.getElementById('submitBtn').textContent='Sending...';
-
-  // In production, replace this with actual form submission to your backend
-  setTimeout(()=>{
-    document.getElementById('leadForm').classList.remove('on');
-    document.getElementById('successMsg').classList.add('on');
-  },1000);
-}
 </script>
 </body>
 </html>
-```
