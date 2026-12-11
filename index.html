@@ -229,6 +229,52 @@ body{font-size:15px;font-weight:400}body::before{display:none}
  .drow{grid-template-columns:200px 1fr 80px}
  a{color:#203B42}
 }
+
+/* Readability refinement: clear KBC sans-serif, less tracking, stronger hierarchy. */
+:root{
+ --serif:Arial,Helvetica,sans-serif;
+ --mono:Arial,Helvetica,sans-serif;
+ --sans:Arial,Helvetica,sans-serif;
+}
+body{font-family:var(--sans);font-size:16px;line-height:1.65}
+.bname{font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.bsub{font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.035em;line-height:1.4}
+.h-title,.qtitle,.rtitle,.sverd,.ctitle,.form-title{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.h-title em{font-style:normal}
+.sn,.snum{font-family:var(--sans);font-weight:700}
+.h-body,.qtxt{font-size:17px;line-height:1.65;font-weight:400}
+.otxt{font-size:15px;line-height:1.55;font-weight:400}
+.opt{padding:16px 18px;gap:12px}
+.olbl,.qdom,.h-eye,.sl,.dpill,.disc,.sctr,.slbl,.dnm,.drat,.geye,.beye,.form-label,.reye,.cclbl{
+ font-family:var(--sans);letter-spacing:.035em;font-weight:600;
+}
+.olbl{font-size:11px;line-height:1.4;margin-bottom:5px}
+.sl,.dpill{font-size:11px;line-height:1.45}
+.h-eye,.qdom,.reye,.slbl,.beye,.geye{font-size:12px;letter-spacing:.045em}
+.disc{font-size:12px;font-weight:400;letter-spacing:0;line-height:1.6}
+.sctr{font-size:12px;letter-spacing:0;font-weight:500}
+.btn-s,.btn-n,.btn-b{font-size:13px;letter-spacing:.015em}
+.dnm,.drat{font-size:11px;letter-spacing:0}
+.sdesc,.bbody,.ftxt,.cbody,.form-subtitle{font-size:15px;line-height:1.65}
+@media(max-width:600px){
+ .mast{position:relative;flex-wrap:wrap;gap:0;padding:12px 16px}
+ .brand{flex:1 1 100%;padding:0 0 10px;gap:10px}
+ .bmark{width:48px;height:38px}
+ .bname{font-size:17px}
+ .bsub{font-size:10px;letter-spacing:0;line-height:1.35}
+ .mast-r{width:100%;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--border)}
+ .return-link,.sctr{font-size:12px}
+ .h-title{font-size:35px}.qtitle{font-size:26px}
+ .h-body,.qtxt{font-size:17px}.otxt{font-size:16px}
+ .olbl{font-size:11px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));background:transparent;border:0;gap:8px}
+ .stat{border:1px solid var(--border);border-radius:4px;min-width:0}
+ .sl,.dpill{font-size:11px;letter-spacing:0}
+ .dprev{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dpill{padding:12px 8px}
+ .opt{padding:16px 14px}
+ .disc{font-size:12px}
+}
 </style>
 </head>
 <body>
