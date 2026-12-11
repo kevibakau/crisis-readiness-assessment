@@ -209,6 +209,26 @@ body{font-size:15px;font-weight:400}body::before{display:none}
 @media(max-width:600px){.mast{padding:0 14px}.bname{font-size:15px}.bsub{font-size:8px}.sctr{font-size:10px;letter-spacing:normal}.mast-r{gap:8px}.return-link{font-size:11px}
 .hero,.asmnt,.res{padding:28px 18px}.drow{grid-template-columns:minmax(108px,1.3fr) minmax(48px,1fr) 60px;gap:8px}.dnm{font-size:9px;letter-spacing:normal;overflow-wrap:anywhere}
 .slbl{font-size:10px;letter-spacing:.08em}.nav{gap:12px}.btn-n,.btn-b{padding:12px 16px}}
+
+.report-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.report-action{flex:1 1 190px;cursor:pointer;text-align:center;min-height:46px;padding:12px 14px;font:600 12px var(--sans);border-radius:3px}
+.secondary-action{background:var(--surface);color:var(--text);border:1px solid var(--green)}
+.secondary-action:hover{background:var(--green-dim)}
+.report-action:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.copy-feedback{font-size:12px;color:var(--green);min-height:1.4em;margin-bottom:10px}
+@media print{
+ @page{margin:15mm}
+ body{background:white;color:#203B42;font-size:11pt}
+ .mast,.pt,.hero,.asmnt,.nav,.report-actions,.form-submit,.copy-feedback,.lead-form .form-privacy{display:none!important}
+ .res,.res.on{display:block!important;max-width:none;padding:0}
+ .lead-form,.lead-form.on{display:none!important}
+ .sblk,.bench,.find,.drow,.gbox,.cta{break-inside:avoid;page-break-inside:avoid}
+ .bfill{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .btrack{border:1px solid #bbb}
+ .rtitle{font-size:27pt}.snum{font-size:42pt}
+ .drow{grid-template-columns:200px 1fr 80px}
+ a{color:#203B42}
+}
 </style>
 </head>
 <body>
@@ -460,8 +480,13 @@ body{font-size:15px;font-weight:400}body::before{display:none}
   <div class="lead-form" id="leadForm">
     <h3 class="form-title">Discuss your enterprise's crisis readiness</h3>
     <p class="form-subtitle">This free diagnostic is a starting point. For an executive discussion of your organisation's exposure, decision-making and response capability, contact Kevin Baker Consulting.</p>
-    <a class="form-submit" href="https://kevinbakerconsulting.com.au/contact/?subject=Crisis%20readiness%20discussion">Request an executive discussion →</a>
-    <p class="form-privacy">Your assessment answers are not submitted through this link. You choose what to share in your enquiry.</p>
+    <div class="report-actions" aria-label="Assessment report actions">
+      <button type="button" class="report-action secondary-action" onclick="window.print()">Save or print my results</button>
+      <button type="button" class="report-action secondary-action" onclick="copyAssessmentSummary()">Copy my assessment summary</button>
+    </div>
+    <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+    <a class="form-submit" href="https://kevinbakerconsulting.com.au/contact/?subject=Crisis%20readiness%20discussion" target="_blank" rel="noopener noreferrer">Discuss my results with Kevin Baker →</a>
+    <p class="form-privacy">Your assessment answers remain in this browser. The contact page opens in a new tab and does not receive your assessment answers automatically. You decide what to share.</p>
   </div>
 </div>
 
@@ -591,6 +616,34 @@ function showResults(){
   });
 
   document.getElementById('leadForm').classList.add('on');
+}
+
+async function copyAssessmentSummary(){
+  const score=document.getElementById('snum').textContent;
+  const verdict=document.getElementById('sverd').textContent;
+  const rows=DOMS.map(d=>{
+    const s=ans[d.k];
+    const rating=s<=30?'Low':s<=58?'Moderate':s<=80?'High':'Critical';
+    return d.n+' '+d.nm+': '+rating;
+  });
+  const summary=[
+    'Kevin Baker Consulting — Free Enterprise Crisis Readiness Assessment',
+    'Indicative Exposure Index: '+score,
+    'Overall finding: '+verdict,
+    '',
+    'Ten-domain exposure:',
+    ...rows,
+    '',
+    'These results are indicative, not a prediction or professional opinion.',
+    'Discuss findings: https://kevinbakerconsulting.com.au/contact/'
+  ].join('\\n');
+  const feedback=document.getElementById('copyFeedback');
+  try{
+    await navigator.clipboard.writeText(summary);
+    feedback.textContent='Summary copied. You can paste it into your enquiry or keep it for your records.';
+  }catch(err){
+    feedback.textContent='Copy is unavailable in this browser. You can use Save or print my results instead.';
+  }
 }
 
 </script>
